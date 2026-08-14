@@ -24,17 +24,26 @@ https://raw.githubusercontent.com/taljacob2/swagger-aggregation-test-fixtures/ma
 
 ## For `$ref` bundling
 
-- [`main.yaml`](main.yaml) — not a microservice of its own; its `/order-with-user` response
-  `$ref`s straight into `orders.yaml`'s `Order` schema and `users.yaml`'s `User` schema via full
-  `raw.githubusercontent.com` URLs.
+A **recursive** two-hop chain across three files — nothing in the response schema is written out
+by hand, it's entirely pulled in via `$ref`, and resolving it fully requires the tool to follow a
+reference *inside* a reference:
+
+- [`ref-main.yaml`](ref-main.yaml) — `/order-with-user`'s response schema is a direct `$ref` to
+  `ref-user.yaml`'s `User` schema. Nothing else.
+- [`ref-user.yaml`](ref-user.yaml) — defines `User` directly, but `User.order` is itself a `$ref`
+  into `ref-order.yaml`'s `Order` schema.
+- [`ref-order.yaml`](ref-order.yaml) — defines `Order` directly; the chain terminates here.
+
+This mirrors [`swagger-editor-gitlab`'s `docs/RefRecursiveResolve.md`](https://github.com/taljacob2/swagger-editor-gitlab/blob/main/docs/RefRecursiveResolve.md)
+example, adapted to plain `raw.githubusercontent.com` URLs since this architecture has no proxy.
 
 Raw URL to open directly in the editor (File → Import URL):
 
 ```
-https://raw.githubusercontent.com/taljacob2/swagger-aggregation-test-fixtures/main/main.yaml
+https://raw.githubusercontent.com/taljacob2/swagger-aggregation-test-fixtures/main/ref-main.yaml
 ```
 
 Once loaded, use File → Download Resolved YAML/JSON (or the editor's own bundled/preview view) to
-confirm the `Order` and `User` schemas actually got pulled in from the other two files rather than
-staying as unresolved `$ref` strings. Since this repo is public, resolution should work with no
-token entered at all.
+confirm the response schema actually expands into `User` (`id`, `name`, `order`) with `order`
+itself expanded into the full `Order` shape (`id`, `item`) — not left as one or two unresolved
+`$ref` strings. Since this repo is public, resolution should work with no token entered at all.

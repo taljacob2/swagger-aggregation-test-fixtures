@@ -1,0 +1,17 @@
+openapi: 3.0.0
+info:
+  title: Ref User
+  version: "1.0.0"
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Alice
+        order:
+          $ref: "https://raw.githubusercontent.com/taljacob2/swagger-aggregation-test-fixtures/main/ref-order.yaml#/components/schemas/Order"
