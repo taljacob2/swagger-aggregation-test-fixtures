@@ -1,0 +1,26 @@
+openapi: 3.0.0
+info:
+  title: Main API (imports Users + Orders via $ref)
+  version: "1.0.0"
+  description: >
+    Not a microservice of its own -- exists purely to test cross-repo $ref
+    resolution/bundling in swagger-editor-github, as opposed to the
+    aggregation feature (which merges independent top-level specs). This
+    file's $refs point at full raw.githubusercontent.com URLs into
+    users.yaml and orders.yaml in this same repo.
+paths:
+  /order-with-user:
+    get:
+      summary: Get an order together with the user who placed it
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order:
+                    $ref: "https://raw.githubusercontent.com/taljacob2/swagger-aggregation-test-fixtures/main/orders.yaml#/components/schemas/Order"
+                  user:
+                    $ref: "https://raw.githubusercontent.com/taljacob2/swagger-aggregation-test-fixtures/main/users.yaml#/components/schemas/User"
