@@ -3,19 +3,19 @@ info:
   title: Ref Main (tests recursive $ref bundling, not aggregation)
   version: "1.0.0"
   description: >
-    Nothing in this response schema is written out by hand -- it's a direct
-    $ref into ref-user.yaml. ref-user.yaml's own User schema then $refs
-    ref-order.yaml, so fully resolving this one file requires walking two
-    hops across two other files. Compare with users.yaml/orders.yaml, which
-    are for testing aggregation (merging independent specs) instead.
+    Nothing in this response schema is written out by hand -- it's a direct $ref
+    into ref-user.yaml. ref-user.yaml's own User schema then $refs
+    ref-order.yaml, so fully resolving this one file requires walking two hops
+    across two other files. Compare with users.yaml/orders.yaml, which are for
+    testing aggregation (merging independent specs) instead.
 paths:
   /order-with-user:
     get:
       summary: Get a user, whose schema itself pulls in an order via a further $ref
       responses:
-        "200":
-          description: OK
+        "400":
+          description: Bad Request
           content:
             application/json:
               schema:
-                $ref: "https://raw.githubusercontent.com/taljacob2/swagger-aggregation-test-fixtures/main/ref-user.yaml#/components/schemas/User"
+                $ref: https://raw.githubusercontent.com/taljacob2/swagger-aggregation-test-fixtures/main/ref-user.yaml#/components/schemas/User
